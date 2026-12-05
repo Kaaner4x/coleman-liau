@@ -1,49 +1,108 @@
-# Coleman-Liau Index 📚
+# Coleman-Liau Readability Index
 
-A simple yet effective C# console application that calculates the reading level of a given text using the **Coleman-Liau Index**.
+[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Language](https://img.shields.io/badge/Language-C%23-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A lightweight C# console application that estimates the U.S. reading grade level of any given text using the **Coleman-Liau Index**.
+
+---
 
 ## 📖 What is the Coleman-Liau Index?
 
-The **Coleman-Liau Index** is a readability test designed to gauge the understandability of a text. Unlike other readability tests that rely on syllables per word, the Coleman-Liau index relies on the number of characters, making it easier to calculate programmatically.
+The **Coleman-Liau Index** is a readability metric designed to gauge how easy or difficult a text is to understand. Unlike syllable-based formulas (such as Flesch-Kincaid), it relies strictly on character counts, making it fast and straightforward to compute programmatically.
 
-The algorithm works as follows, using this formula:
-`index = 0.0588 * L - 0.296 * S - 15.8`
+The formula is defined as:
 
-- **L** is the average number of letters per 100 words in the text.
-- **S** is the average number of sentences per 100 words in the text.
-- The resulting index corresponds to the U.S. grade level required to understand the text.
+$$\text{index} = 0.0588 \times L - 0.296 \times S - 15.8$$
 
-## 🎯 Project Purpose
+Where:
+- **$L$** is the average number of letters per 100 words: $L = \frac{\text{letters}}{\text{words}} \times 100$
+- **$S$** is the average number of sentences per 100 words: $S = \frac{\text{sentences}}{\text{words}} \times 100$
 
-The main objective of this project is to implement the **Coleman-Liau Index** in C# and determine the reading grade level of a text inputted by the user.
+The rounded index maps to a U.S. grade level:
 
-When a user inputs a text, the application:
-1. **Analyzes** the text by counting the total number of letters, words, and sentences.
-2. **Calculates** the reading grade level according to the Coleman-Liau formula.
-3. **Outputs** the result as a U.S. grade level (e.g., "Grade 8", "Grade 16+" for senior college level or higher, or "Before Grade 1").
+| Computed Index (Rounded) | Output | Reading Level |
+| :--- | :--- | :--- |
+| `< 1` | `Before Grade 1` | Pre-elementary |
+| `1` – `15` | `Grade {n}` | Elementary through college |
+| `>= 16` | `Grade 16+` | Senior college / graduate level |
 
-## 🚀 How to Run
+---
 
-Follow these steps to run the application on your local machine:
+## 📁 Project Structure
+
+```text
+coleman-liau/
+├── src/
+│   ├── Program.cs           # Main entry point and Coleman-Liau calculation logic
+│   └── Readability.csproj   # .NET 10 console project configuration
+├── Readability.slnx         # Solution file
+├── README.md                # Project documentation
+└── LICENSE                  # MIT License
+```
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- [.NET SDK](https://dotnet.microsoft.com/download) must be installed on your system.
 
-### Steps
-1. **Clone the repository** (or download the source code):
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
+
+### Installation & Running
+
+1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Kaaner4x/coleman-liau.git
+   cd coleman-liau
    ```
-2. **Navigate to the project directory**:
+
+2. **Build the solution:**
    ```bash
-   cd Readability
+   dotnet build
    ```
-3. **Run the application**:
+
+3. **Run the application:**
    ```bash
-   dotnet run
+   dotnet run --project src/Readability.csproj
    ```
-4. **Usage**: The console will prompt you to enter a text. Type or paste your text and press "Enter" to see the evaluated reading grade level.
+
+4. **Enter your text** at the prompt and press `Enter` to view the calculated grade level.
+
+---
+
+## 💡 Example Usage
+
+```text
+Enter the text: One fish. Two fish. Red fish. Blue fish.
+Before Grade 1
+```
+
+```text
+Enter the text: When he was nearly thirteen, my brother Jem got his arm badly broken at the elbow.
+Grade 6
+```
+
+```text
+Enter the text: A large class of computational problems involve the determination of properties of graphs, digraphs, integers, arrays of integers, finite families of finite sets, boolean formulas and elements of other countable domains.
+Grade 16+
+```
+
+---
+
+## ⚙️ How It Works
+
+When a non-empty text is provided, the program performs three passes over the input:
+
+1. **Letter Counting (`CountLetter`):** Counts all Unicode letter characters using `char.IsLetter`.
+2. **Word Counting (`CountWord`):** Counts space-delimited words in the text.
+3. **Sentence Counting (`CountSentence`):** Counts sentence-ending punctuation marks (`.`, `!`, `?`).
+
+It then computes $L$, $S$, and the Coleman-Liau index, rounds the result with `Math.Round`, and prints the corresponding grade band.
+
+---
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE). See the `LICENSE` file for details.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.

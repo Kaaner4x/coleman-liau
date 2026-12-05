@@ -1,4 +1,4 @@
-﻿namespace Readability
+namespace Readability
 {
     internal class Program
     {
@@ -35,6 +35,9 @@
                 Console.WriteLine($"Grade {grade}");
         }
 
+        /// <summary>
+        /// Counts the total number of alphabetic characters in the text.
+        /// </summary>
         static int CountLetter(char[] letters, string text)
         {
             int letter = 0;
@@ -48,6 +51,9 @@
             return letter;
         }
 
+        /// <summary>
+        /// Counts the number of space characters used to separate words.
+        /// </summary>
         static int CountWord(char[] letters, string text)
         {
             int word = 0;
@@ -61,6 +67,9 @@
             return word;
         }
 
+        /// <summary>
+        /// Counts the number of sentences based on terminal punctuation (., !, ?).
+        /// </summary>
         static int CountSentence(char[] letters, string text)
         {
             int sentence = 0;
